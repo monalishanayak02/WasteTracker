@@ -1,0 +1,49 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_24-540f09a36c79943001efd739510cf41fa33bf611",
+  "solcVersion": "0.8.24",
+  "solcLongVersion": "0.8.24+commit.e11b9ed9",
+  "compilerType": "solc",
+  "toolVersions": {
+    "hardhat": "3.9.1"
+  },
+  "userSourceNameMap": {
+    "contracts/WasteTracker.sol": "project/contracts/WasteTracker.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "shanghai",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/WasteTracker.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\n\r\npragma solidity ^0.8.24;\r\n\r\ncontract WasteTracker {\r\n\r\n    struct Waste {\r\n\r\n        uint256 wasteId;\r\n\r\n        string category;\r\n\r\n        string location;\r\n\r\n        string status;\r\n\r\n        address updatedBy;\r\n\r\n        uint256 timestamp;\r\n\r\n    }\r\n\r\n    mapping(uint256 => Waste[]) private wasteHistory;\r\n\r\n    event WasteUpdated(\r\n\r\n        uint256 wasteId,\r\n\r\n        string status,\r\n\r\n        address updatedBy,\r\n\r\n        uint256 timestamp\r\n\r\n    );\r\n\r\n    function updateWaste(\r\n\r\n        uint256 _wasteId,\r\n\r\n        string memory _category,\r\n\r\n        string memory _location,\r\n\r\n        string memory _status\r\n\r\n    ) public {\r\n\r\n        Waste memory newWaste = Waste({\r\n\r\n            wasteId: _wasteId,\r\n\r\n            category: _category,\r\n\r\n            location: _location,\r\n\r\n            status: _status,\r\n\r\n            updatedBy: msg.sender,\r\n\r\n            timestamp: block.timestamp\r\n\r\n        });\r\n\r\n        wasteHistory[_wasteId].push(newWaste);\r\n\r\n        emit WasteUpdated(\r\n\r\n            _wasteId,\r\n\r\n            _status,\r\n\r\n            msg.sender,\r\n\r\n            block.timestamp\r\n\r\n        );\r\n\r\n    }\r\n\r\n    function getHistory(\r\n\r\n        uint256 _wasteId\r\n\r\n    )\r\n\r\n        public\r\n\r\n        view\r\n\r\n        returns (Waste[] memory)\r\n\r\n    {\r\n\r\n        return wasteHistory[_wasteId];\r\n\r\n    }\r\n\r\n}"
+      }
+    }
+  }
+}

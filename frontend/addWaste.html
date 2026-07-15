@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Waste</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>WasteTracker</h2>
+
+    <a href="dashboard.html">Dashboard</a>
+
+    <a href="addWaste.html">Add Waste</a>
+
+    <a href="history.html">Waste History</a>
+
+    <a href="#" onclick="logout()">Logout</a>
+
+</div>
+
+<div class="main">
+
+    <img src="images/logo.png" class="page-logo">
+
+    <div class="form-box">
+
+        <form id="wasteForm">
+
+            <label>Waste ID</label>
+
+            <input
+                type="number"
+                id="wasteID"
+                required
+            >
+
+            <label>Category</label>
+
+            <select id="category">
+
+                <option>E-Waste</option>
+
+                <option>Biomedical Waste</option>
+
+                <option>Plastic</option>
+
+                <option>Metal</option>
+
+            </select>
+
+            <label>Quantity (kg)</label>
+
+            <input
+                type="number"
+                id="quantity"
+                required
+            >
+
+            <label>Location</label>
+
+            <input
+                id="location"
+                required
+            >
+
+            <button type="submit">
+
+                Add Waste
+
+            </button>
+
+        </form>
+
+        <br>
+
+        <div id="result"></div>
+
+    </div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script src="js/config.js"></script>
+
+<script src="js/waste.js"></script>
+
+</body>
+</html>

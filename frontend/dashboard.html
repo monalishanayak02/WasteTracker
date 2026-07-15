@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Waste Tracker Dashboard</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="sidebar-logo">
+
+    <img src="images/logo.png" class="sidebar-img">
+
+    <h2>Waste Tracker</h2>
+
+</div>
+
+<a href="dashboard.html">Dashboard</a>
+
+<a href="addWaste.html">Add Waste</a>
+
+<a href="history.html">Waste History</a>
+
+<a href="#" onclick="logout()">Logout</a>
+
+</div>
+
+<div class="main">
+
+<div class="topbar">
+
+<h2>Dashboard</h2>
+
+<div>
+
+Logged in as
+
+<b id="username"></b>
+
+</div>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Total Waste</h3>
+
+<h1 id="totalWaste">0</h1>
+
+</div>
+
+<div class="card">
+
+<h3>Collected</h3>
+
+<h1 id="collectedWaste">0</h1>
+
+</div>
+
+<div class="card">
+
+<h3>Recycled</h3>
+
+<h1 id="recycledWaste">0</h1>
+
+</div>
+
+<div class="card">
+
+<h3>Transported</h3>
+
+<h1 id="transportedWaste">0</h1>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="chart-box">
+
+<canvas id="statusChart"></canvas>
+
+</div>
+
+<br>
+
+<div class="chart-box">
+
+<canvas id="categoryChart"></canvas>
+
+</div>
+
+<div class="table-container">
+
+<h2>Recent Waste Records</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Category</th>
+
+<th>Quantity</th>
+
+<th>Location</th>
+
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody id="wasteTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="js/config.js"></script>
+<script src="js/dashboard.js"></script>
+
+<button onclick="exportCSV()">
+
+Export CSV
+
+</button>
+
+</body>
+
+</html>

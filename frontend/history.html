@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<img src="images/logo.png" class="page-logo">
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>WasteTracker</h2>
+
+<a href="dashboard.html">Dashboard</a>
+
+<a href="addWaste.html">Add Waste</a>
+
+<a href="history.html">Waste History</a>
+
+<a href="#" onclick="logout()">Logout</a>
+
+</div>
+
+<div class="main">
+
+<h2>Waste History</h2>
+
+<input
+type="text"
+id="searchBox"
+placeholder="Search by Waste ID..."
+>
+
+<select id="statusFilter">
+
+<option value="">All Status</option>
+
+<option value="Collected">Collected</option>
+
+<option value="Transported">Transported</option>
+
+<option value="Recycled">Recycled</option>
+
+</select>
+
+<br><br>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Waste ID</th>
+
+<th>Category</th>
+
+<th>Quantity</th>
+
+<th>Location</th>
+
+<th>Status</th>
+
+<th>Transaction</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="historyTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script src="js/config.js"></script>
+
+<script src="js/history.js"></script>
+
+</body>
+
+</html>
